@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shruti ❤️ Mayank</title>
 
-<!-- Romantic Font -->
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
 
 <style>
@@ -19,9 +18,9 @@ scroll-behavior:smooth;
 }
 
 body{
-background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fad0c4,#ffdde1);
+background:linear-gradient(135deg,#ff9a9e,#fad0c4,#ffdde1,#ff9ecb);
 overflow-x:hidden;
-color:#fff;
+color:white;
 }
 
 /* Floating Hearts */
@@ -31,13 +30,12 @@ position:fixed;
 bottom:-20px;
 font-size:20px;
 animation:floatUp linear infinite;
-opacity:0.7;
+opacity:.7;
 pointer-events:none;
 }
 
 @keyframes floatUp{
-0%{transform:translateY(0) scale(1);}
-100%{transform:translateY(-110vh) scale(1.5);}
+to{transform:translateY(-110vh) scale(1.5);}
 }
 
 /* Sections */
@@ -55,31 +53,17 @@ padding:40px 20px;
 /* Hero */
 
 .hero h1{
-font-size:clamp(2.5rem,6vw,4rem);
-text-shadow:0 0 20px rgba(255,255,255,.8);
-animation:fadeIn 2s ease;
+font-size:clamp(2rem,6vw,4rem);
+text-shadow:0 0 20px white;
 }
 
-.hero p{
-margin-top:10px;
-font-size:1.3rem;
-opacity:.9;
-animation:fadeIn 3s ease;
-}
-
-@keyframes fadeIn{
-from{opacity:0;transform:translateY(20px);}
-to{opacity:1;transform:translateY(0);}
-}
-
-/* Messages */
+/* Fade Messages */
 
 .message{
-margin:15px 0;
 opacity:0;
 transform:translateY(20px);
 transition:.8s;
-font-size:1.2rem;
+margin:10px 0;
 }
 
 .message.show{
@@ -91,11 +75,10 @@ transform:translateY(0);
 
 .cards{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
 gap:20px;
 width:100%;
 max-width:900px;
-margin-top:20px;
 }
 
 .card{
@@ -104,31 +87,30 @@ padding:20px;
 border-radius:15px;
 backdrop-filter:blur(8px);
 transition:.3s;
-cursor:pointer;
 }
 
 .card:hover{
 transform:scale(1.1);
-box-shadow:0 0 20px #fff;
+box-shadow:0 0 20px white;
 }
 
-/* Surprise Button */
+/* Button */
 
 .btn{
-margin-top:30px;
-padding:15px 30px;
+margin-top:20px;
+padding:12px 25px;
 border:none;
-border-radius:30px;
-font-size:1.2rem;
+border-radius:25px;
+font-size:1rem;
 cursor:pointer;
 background:#ff4e8a;
-color:#fff;
+color:white;
 transition:.3s;
 }
 
 .btn:hover{
 transform:scale(1.1);
-box-shadow:0 0 20px #fff;
+box-shadow:0 0 20px white;
 }
 
 /* Popup */
@@ -138,45 +120,80 @@ position:fixed;
 top:50%;
 left:50%;
 transform:translate(-50%,-50%) scale(0);
-background:#fff;
+background:white;
 color:#ff4e8a;
 padding:30px;
 border-radius:20px;
-text-align:center;
-transition:.4s;
 z-index:999;
+transition:.4s;
+text-align:center;
 }
 
 .popup.show{
 transform:translate(-50%,-50%) scale(1);
 }
 
-/* Music Button */
+/* Game */
 
-.music-btn{
-position:fixed;
-top:20px;
-right:20px;
-background:#fff;
-color:#ff4e8a;
-padding:10px 15px;
+#gameArea{
+width:300px;
+height:300px;
+background:rgba(255,255,255,.2);
 border-radius:20px;
+position:relative;
+overflow:hidden;
+margin:20px auto;
+}
+
+.gameHeart{
+position:absolute;
+font-size:28px;
 cursor:pointer;
-z-index:999;
+animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+to{top:280px;opacity:0;}
+}
+
+/* Love Meter */
+
+#meter{
+width:80%;
+max-width:400px;
+height:25px;
+background:white;
+border-radius:20px;
+overflow:hidden;
+}
+
+#meterFill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#ff4e8a,#ff9ecb);
+transition:1s;
 }
 
 /* Footer */
 
 footer{
 padding:20px;
-text-align:center;
 background:rgba(0,0,0,.2);
+text-align:center;
 }
 
-/* Responsive */
+/* Music */
 
-@media(max-width:600px){
-.hero h1{font-size:2rem;}
+.music-btn{
+position:fixed;
+top:20px;
+right:20px;
+background:white;
+color:#ff4e8a;
+padding:8px 15px;
+border-radius:20px;
+cursor:pointer;
+z-index:999;
 }
 
 </style>
@@ -184,10 +201,6 @@ background:rgba(0,0,0,.2);
 
 <body>
 
-<!-- Floating hearts container -->
-<div id="hearts"></div>
-
-<!-- Music -->
 <audio id="music" loop>
 <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_8c4f1c4c1b.mp3">
 </audio>
@@ -195,21 +208,24 @@ background:rgba(0,0,0,.2);
 <div class="music-btn" onclick="toggleMusic()">🎵 Music</div>
 
 <!-- Hero -->
+
 <section class="hero">
 <h1 id="typing"></h1>
-<p>From Mayank — With All My Love</p>
+<p>From Mayank — With All My Love ❤️</p>
 </section>
 
 <!-- Messages -->
+
 <section>
-<div class="message">Shruti, you are the most caring and loving person in my life.</div>
-<div class="message">You are truly the best partner in this world.</div>
+<div class="message">Shruti, you are the most caring person in my life.</div>
+<div class="message">You are the best partner in this world.</div>
 <div class="message">Every moment with you feels magical.</div>
 <div class="message">Your smile is my favorite place.</div>
-<div class="message">I’m lucky to have you forever.</div>
+<div class="message">Forever lucky to have you ❤️</div>
 </section>
 
 <!-- Appreciation -->
+
 <section>
 <h2>Why You're Special 💖</h2>
 
@@ -223,89 +239,181 @@ background:rgba(0,0,0,.2);
 </section>
 
 <!-- Surprise -->
+
 <section>
-<button class="btn" onclick="showSurprise()">Click for a Surprise 💖</button>
+<button class="btn" onclick="showSurprise()">Click for Surprise 💖</button>
 </section>
 
-<!-- Popup -->
 <div class="popup" id="popup">
-<h2>Shruti, I love you endlessly — forever yours, Mayank ❤️</h2>
+<h2>I love you endlessly — forever yours, Mayank ❤️</h2>
 <br>
 <button class="btn" onclick="closePopup()">Close</button>
 </div>
 
-<!-- Footer -->
+<!-- Game -->
+
+<section>
+<h2>Catch My Hearts Game ❤️</h2>
+
+<div id="gameArea"></div>
+
+<p id="scoreText">Hearts caught: 0</p>
+
+<button class="btn" onclick="startGame()">Start Game 💕</button>
+</section>
+
+<!-- Compliment -->
+
+<section>
+<h2>Love Surprise ✨</h2>
+<button class="btn" onclick="compliment()">Tap Me 💖</button>
+<p id="complimentText"></p>
+</section>
+
+<!-- Love Meter -->
+
+<section>
+<h2>Love Meter 💗</h2>
+
+<div id="meter">
+<div id="meterFill"></div>
+</div>
+
+<button class="btn" onclick="fillLove()">Increase Love 💞</button>
+</section>
+
 <footer>
 Made with infinite love by Mayank for Shruti ❤️
 </footer>
 
 <script>
 
-/* Floating Hearts Generator */
+/* Floating hearts */
 
 function createHeart(){
 const heart=document.createElement("div");
 heart.className="heart";
 heart.innerHTML="❤️";
 heart.style.left=Math.random()*100+"vw";
-heart.style.animationDuration=3+Math.random()*5+"s";
+heart.style.animationDuration=3+Math.random()*4+"s";
 document.body.appendChild(heart);
-
-setTimeout(()=>heart.remove(),8000);
+setTimeout(()=>heart.remove(),7000);
 }
-
 setInterval(createHeart,300);
 
-/* Typing Effect */
+/* Typing */
 
 const text="Shruti, You Are My Forever ❤️";
 let i=0;
 
 function type(){
 if(i<text.length){
-document.getElementById("typing").innerHTML+=text.charAt(i);
+document.getElementById("typing").innerHTML+=text[i];
 i++;
 setTimeout(type,80);
 }
 }
 type();
 
-/* Message Fade-In */
+/* Fade messages */
 
 const observer=new IntersectionObserver(entries=>{
 entries.forEach(entry=>{
-if(entry.isIntersecting){
-entry.target.classList.add("show");
-}
+if(entry.isIntersecting) entry.target.classList.add("show");
 });
 });
-
 document.querySelectorAll(".message").forEach(el=>observer.observe(el));
 
-/* Surprise Popup */
+/* Popup */
 
 function showSurprise(){
 document.getElementById("popup").classList.add("show");
-
-for(let i=0;i<30;i++){
-createHeart();
-}
+celebrate();
 }
 
 function closePopup(){
 document.getElementById("popup").classList.remove("show");
 }
 
-/* Music Toggle */
+/* Music */
 
 function toggleMusic(){
-const music=document.getElementById("music");
-
-if(music.paused){
-music.play();
-}else{
-music.pause();
+let m=document.getElementById("music");
+m.paused?m.play():m.pause();
 }
+
+/* Game */
+
+let score=0;
+let gameRunning=false;
+
+function startGame(){
+score=0;
+gameRunning=true;
+document.getElementById("scoreText").innerText="Hearts caught: 0";
+
+let interval=setInterval(()=>{
+if(!gameRunning){clearInterval(interval);return;}
+
+let heart=document.createElement("div");
+heart.className="gameHeart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*260+"px";
+heart.style.top="0px";
+
+heart.onclick=()=>{
+score++;
+document.getElementById("scoreText").innerText="Hearts caught: "+score;
+heart.remove();
+
+if(score>=10){
+gameRunning=false;
+celebrate();
+alert("You captured Mayank’s heart forever! 💖");
+}
+};
+
+document.getElementById("gameArea").appendChild(heart);
+setTimeout(()=>heart.remove(),3000);
+
+},800);
+}
+
+/* Compliments */
+
+const compliments=[
+"You make my world brighter ✨",
+"My favorite human forever 💖",
+"Your smile melts my heart ❤️",
+"Life is magical with you 💕",
+"You are my happiness 🌸"
+];
+
+function compliment(){
+document.getElementById("complimentText").innerText=
+compliments[Math.floor(Math.random()*compliments.length)];
+}
+
+/* Love meter */
+
+let love=0;
+
+function fillLove(){
+love+=20;
+if(love>100) love=100;
+
+document.getElementById("meterFill").style.width=love+"%";
+
+if(love===100){
+celebrate();
+alert("Love level MAXIMUM 💞");
+}
+}
+
+/* Celebration */
+
+function celebrate(){
+for(let i=0;i<20;i++) createHeart();
 }
 
 </script>
